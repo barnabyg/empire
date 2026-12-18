@@ -1,0 +1,17 @@
+{
+  "files": {
+    "includes": [
+      "src/**",
+      "tests/**",
+      "*.ts",
+      "*.json",
+      "index.html",
+      "!!package-lock.json",
+      ".github/workflows/**"
+    ]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "lineWidth": 100
+  }
+}

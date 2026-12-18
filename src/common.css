@@ -1,0 +1,56 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #101b20;
+  color: #ffefd0;
+  font:
+    clamp(14px, 1.16vw, 22px) Georgia,
+    serif;
+}
+#scene {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+}
+button,
+a {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #fff3b3;
+  outline-offset: 3px;
+}
+nav {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  box-shadow: 0 2px 12px #0007;
+  border: 1px solid #c6a169;
+  background: #0b1922f5;
+  border-radius: 5px;
+  overflow: hidden;
+}
+nav a {
+  text-decoration: none;
+  padding: 0.63em 1em;
+}
+nav a:focus-visible {
+  outline-offset: -4px;
+}
+nav a:hover {
+  background: #34434b;
+}
+nav a[aria-current] {
+  background: linear-gradient(#e9ce8f, #c49b56);
+  color: #1c1a14;
+}
