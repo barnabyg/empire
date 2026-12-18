@@ -52,6 +52,7 @@ export type Unit = {
   role: "Regulars" | "Sappers" | "Mage" | "Dragon";
   layout: Layout;
   started?: number;
+  order?: { x: number; y: number; angle: number };
 };
 export type Entry = {
   name: string;
@@ -71,17 +72,27 @@ const active = (name: string, detail: string): Entry => ({ name, state: "active"
 export function catalogue(unit: Unit) {
   const menus = new Map<string, Entry[]>();
   const dragon = unit.role === "Dragon";
-  menus.set("Orders", [
-    active(
-      dragon ? "Circle" : "Hold",
-      dragon ? "Circling above the crossing." : "Holding this position.",
-    ),
-    ...(dragon
-      ? concepts("Dive", "Land", "Fly to safety")
+  const move =
+    unit.started !== undefined
+      ? blocked("Move", "Cancel work to move.")
+      : unit.order
+        ? active("Move", "Select a new destination.")
+        : { name: "Move", state: "available" as const, detail: "Choose a destination and facing." };
+  const hold = unit.order
+    ? { name: "Hold", state: "available" as const, detail: "Stop at the current position." }
+    : active("Hold", "Holding this position.");
+  menus.set(
+    "Orders",
+    dragon
+      ? [
+          active("Circle", "Circling above the crossing."),
+          ...concepts("Dive", "Land", "Fly to safety"),
+        ]
       : [
-          blocked("Attack", "No hostile unit in the training field."),
+          move,
+          hold,
+          blocked("Attack", "Combat is unavailable in this preview."),
           ...concepts(
-            "Move",
             "Withdraw",
             "Advance cautiously",
             "Charge",
@@ -93,8 +104,8 @@ export function catalogue(unit: Unit) {
             "Patrol",
             "Fighting withdrawal",
           ),
-        ]),
-  ]);
+        ],
+  );
   if (!dragon) {
     menus.set(
       "Formations",
@@ -126,7 +137,9 @@ export function catalogue(unit: Unit) {
     : [
         unit.started !== undefined
           ? active("Dig in", "Select Cancel work to leave this position.")
-          : { name: "Dig in", state: "available", detail: "Fortify the position in 30 seconds." },
+          : unit.order
+            ? blocked("Dig in", "Hold position before digging.")
+            : { name: "Dig in", state: "available", detail: "Fortify the position in 30 seconds." },
         ...concepts(
           "Rest",
           "Reform",
@@ -156,7 +169,7 @@ export function catalogue(unit: Unit) {
   menus.set("Actions", actions);
   if (unit.role === "Mage")
     menus.set("Magic", [
-      active("Ward", "Sustained over the River Guard."),
+      active("Ward", "Sustained over this company."),
       blocked("Counter", "No hostile cast detected."),
       ...concepts(
         "Reveal hidden troops",

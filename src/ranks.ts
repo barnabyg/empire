@@ -1,13 +1,20 @@
 // Each formation is drawn once. Movement only transforms its container.
-export function troops(key: number, enemy = false) {
+export function troops(key: number, enemy = false, layout = "Line") {
   const id = `unit-${key}`;
+  const column = layout === "Column";
+  const loose = layout === "Loose order";
+  const files = column ? 6 : 16;
+  const spacing = loose ? 16 : 12;
+  const depth = loose ? 13 : column ? 7 : 9;
+  const width = files * spacing + 12;
+  const height = 43 + (96 / files - 1) * depth;
   const soldiers = Array.from({ length: 96 }, (_, i) => {
-    const row = Math.floor(i / 16);
-    const x = 10 + (i % 16) * 12 + (row % 2) * 3;
-    const y = 35 + row * 9;
+    const row = Math.floor(i / files);
+    const x = 10 + (i % files) * spacing + (row % 2) * (loose ? 8 : 3);
+    const y = 35 + row * depth;
     return `<use href="#${id}" x="${x}" y="${y}" />`;
   }).join("");
-  return `<svg class="ranks" viewBox="0 0 204 88" aria-hidden="true">
+  return `<svg class="ranks" viewBox="0 0 ${width} ${height}" aria-hidden="true">
  <defs>
  <linearGradient id="${id}-steel" x2=".9" y2=".3">
  <stop stop-color="#241e1b"/><stop offset=".45" stop-color="#746d5d"/><stop offset=".68" stop-color="#ffedbe"/><stop offset=".9" stop-color="#7d7061"/>
