@@ -1,0 +1,165 @@
+.campaign {
+  background: center / 100% 100% url(/campaign.png);
+  text-shadow: 0 1px 2px #000;
+}
+.campaign :is(header, section, .marker, aside span) {
+  background: linear-gradient(135deg, #1b3039f8, #08141df7);
+  border: 1px solid #d3aa62;
+  border-radius: 6px;
+  box-shadow:
+    0 3px 12px #0008,
+    inset 0 0 0 3px #0c171b,
+    inset 0 0 0 4px #b9904b66;
+}
+.campaign header,
+.campaign section,
+.campaign aside,
+.campaign .marker,
+.campaign svg {
+  position: absolute;
+}
+.campaign header {
+  display: flex;
+  align-items: center;
+  padding: 0.63em 0;
+  top: 1rem;
+  left: 1rem;
+}
+.campaign header span {
+  padding: 0 1.5em;
+}
+.campaign header b {
+  color: #ffdb96;
+  margin-left: 0.35em;
+}
+.campaign svg {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: #342311;
+  stroke-width: 4;
+  stroke-dasharray: 3 7;
+  stroke-linecap: round;
+  filter: drop-shadow(0 1px 1px #ffe8aa);
+}
+.campaign .route {
+  stroke: #ffda70;
+  stroke-width: 5;
+  stroke-dasharray: 10 8;
+  filter: drop-shadow(0 1px 2px black);
+}
+.campaign circle {
+  fill: #fbd572;
+  stroke: #482908;
+  stroke-dasharray: none;
+}
+.campaign button {
+  background: linear-gradient(#2e464f, #0e2029);
+  border: 1px solid #c4a067;
+  border-radius: 4px;
+  padding: 0.56em 1em;
+  box-shadow: 0 2px 5px #0007;
+}
+.campaign .marker {
+  transform: translate(-50%, -50%);
+  font-size: 1.08em;
+  padding: 0.52em 1.3em;
+}
+.campaign .marker::after {
+  content: "";
+  position: absolute;
+  bottom: -0.53em;
+  left: calc(50% - 0.5em);
+  border: 0.5em solid transparent;
+  border-top-color: #d3aa62;
+  border-bottom: none;
+}
+.campaign .marker[aria-pressed="true"] {
+  outline: 2px solid #ffde86;
+  outline-offset: 2px;
+}
+.campaign .marker[aria-pressed="true"]::before {
+  content: "◆ ";
+  color: #ffdb96;
+}
+.campaign small {
+  display: block;
+  font:
+    0.79em Arial,
+    sans-serif;
+  color: #9aeadb;
+  margin-top: 0.28em;
+}
+.campaign [data-choice="Dunrock"] small {
+  color: #ffaf97;
+}
+.campaign [data-choice="Stoneford"] small {
+  color: #ffd598;
+}
+.campaign section {
+  bottom: 1rem;
+  left: 1rem;
+  padding: 1em 1.2em;
+}
+.campaign h1 {
+  font-size: 1.6em;
+  margin: 0 0 0.5em;
+  padding-bottom: 0.22em;
+  border-bottom: 1px solid #ac894b;
+}
+.campaign .offers {
+  display: flex;
+  gap: 0.8em;
+  margin-bottom: 0.7em;
+}
+.campaign strong {
+  display: block;
+  margin-bottom: 0.32em;
+  font-size: 1.12em;
+}
+.campaign button:disabled small {
+  color: #ffb497;
+}
+.campaign aside {
+  bottom: 1rem;
+  right: 1rem;
+  display: grid;
+  justify-items: end;
+  gap: 0.6em;
+}
+.campaign .primary {
+  color: #26180a;
+  background: linear-gradient(#f8db93, #c29347);
+  border: 2px solid #ffdd94;
+  box-shadow:
+    inset 0 0 0 2px #8f642f,
+    0 3px 8px #0009;
+  font-weight: bold;
+}
+
+.campaign aside span {
+  padding: 0.65em 1em;
+}
+.campaign header span + span {
+  border-left: 1px solid #a78652;
+}
+.campaign aside button {
+  font-size: 1.35em;
+  min-width: 9em;
+}
+.campaign section button + button {
+  margin-left: 0.45em;
+}
+.campaign .offers button {
+  font-size: 0.95em;
+  text-align: left;
+}
+.campaign button:disabled:not(.marker) {
+  background: #222d31;
+  color: #cebfa7;
+  border-color: #85765b;
+}
+.campaign button:hover:enabled {
+  filter: brightness(1.28);
+}
