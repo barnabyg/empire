@@ -1,0 +1,251 @@
+.catalogue {
+  background:
+    linear-gradient(180deg, #101b22a6, transparent 25%, #0d1e2540 56%, #07161eec),
+    url(/battle.png) center / 100% 100%;
+  --brass: #c8a568;
+  --sea: #99e1d2;
+}
+.catalogue header,
+.catalogue section,
+.catalogue .invitation,
+.catalogue .muster strong {
+  background: linear-gradient(120deg, #1b3039fa, #0b171efc);
+  border: 1px solid var(--brass);
+  box-shadow:
+    0 4px 16px #0007,
+    inset 0 0 0 3px #0c1920,
+    inset 0 0 0 4px #dcc69244;
+  border-radius: 6px;
+}
+.catalogue header {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.95em 1.45em;
+}
+.catalogue h1,
+.catalogue h2 {
+  font-size: 1.65em;
+  font-weight: normal;
+  margin: 0.18em 0 0;
+}
+.catalogue small {
+  font:
+    bold 0.77em Arial,
+    sans-serif;
+  letter-spacing: 0.08em;
+  color: #ebca89;
+}
+.catalogue button {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+.catalogue .muster {
+  position: absolute;
+  top: 36%;
+  left: 4%;
+  right: 4%;
+  display: flex;
+  justify-content: space-around;
+}
+.catalogue .muster button {
+  width: 19vw;
+  padding: 0;
+  position: relative;
+}
+.catalogue .figure {
+  height: 19vh;
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: #ffedbe;
+  filter: drop-shadow(1px 2px 2px #000);
+}
+.catalogue .figure svg {
+  height: 100%;
+  position: absolute;
+  max-width: 100%;
+}
+.catalogue .figure svg[fill="currentColor"] {
+  stroke: #09222a;
+  stroke-width: 1.5px;
+}
+.catalogue .figure .standard {
+  height: 40%;
+  top: -20%;
+  left: 44%;
+  stroke: none;
+}
+.catalogue .muster strong {
+  display: block;
+  margin: auto;
+  width: 90%;
+  padding: 0.53em;
+  font-size: 1.16em;
+  font-weight: normal;
+}
+.catalogue .muster small {
+  display: block;
+  margin-top: 0.35em;
+  font-size: 0.66em;
+  text-transform: uppercase;
+}
+.catalogue .muster [aria-pressed="true"] strong {
+  border-color: var(--sea);
+  background: #164447;
+}
+.catalogue .muster [aria-pressed="true"] strong::before {
+  content: "✓  ";
+  color: var(--sea);
+}
+.catalogue .figure.preview {
+  color: #fff58e;
+  outline: 2px dashed #ffe1a4;
+  background: #1a332d73;
+}
+.catalogue .invitation {
+  position: absolute;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.9em 2em;
+  font-size: 1.15em;
+}
+.catalogue section:not([hidden]) {
+  position: absolute;
+  bottom: 2.5vh;
+  left: 3vw;
+  right: 3vw;
+  display: grid;
+  grid-template-columns: 22% 1fr;
+  gap: 1.4em;
+  align-items: stretch;
+  padding: 1em 1.5em;
+}
+.catalogue aside {
+  border-right: 1px solid #b39a685c;
+  padding: 0.4em 1em 0 0;
+}
+.catalogue h2 {
+  font-size: 1.45em;
+  margin-bottom: 0.4em;
+}
+.catalogue .assignment {
+  line-height: 1.35;
+  color: #d8ded7;
+}
+.catalogue .work {
+  margin-top: 0.6em;
+}
+.catalogue progress {
+  display: block;
+  margin: 0.15em 0 0.3em;
+  accent-color: var(--sea);
+  height: 0.7em;
+  width: 95%;
+}
+.catalogue .categories,
+.catalogue footer,
+.catalogue .pages {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+}
+.catalogue .categories button {
+  padding: 0.35em 1em 0.5em;
+  border-radius: 0;
+}
+.catalogue .categories [aria-pressed="true"] {
+  color: #ffe09e;
+  border-bottom: 2px solid var(--brass);
+  background: linear-gradient(transparent, #edb6571a);
+}
+.catalogue .tiles {
+  margin: 0.7em 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75em;
+}
+.catalogue .tiles button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 8em;
+  padding: 0.4em 0.6em 0.65em;
+  border-color: var(--brass);
+  background: #09171f;
+}
+.catalogue .tiles svg {
+  height: 5.5em;
+  width: 100%;
+}
+.catalogue .tiles b {
+  margin: auto;
+  font-size: 1.15em;
+  font-weight: normal;
+}
+.catalogue .tiles .active {
+  color: var(--sea);
+  background: #153639;
+  border-color: var(--sea);
+}
+.catalogue .active small {
+  color: var(--sea);
+}
+.catalogue .tiles .concept {
+  border-style: dashed;
+  border-color: #94a4a8;
+  color: #c1cbd0;
+}
+.catalogue .concept small {
+  color: #c1cbd0;
+}
+.catalogue .blocked small {
+  color: #ffb794;
+}
+.catalogue .tiles [aria-disabled="true"] {
+  cursor: help;
+}
+.catalogue footer {
+  justify-content: space-between;
+  color: #fae6bd;
+}
+.catalogue .pages {
+  white-space: nowrap;
+}
+.catalogue .pages button,
+.catalogue .work button {
+  border-color: #b49a64;
+  padding: 0.22em 0.85em;
+  background: #202f36;
+}
+.catalogue .pages button {
+  font-size: 1.25em;
+  padding: 0.1em 0.7em;
+}
+.catalogue .pages :disabled {
+  opacity: 0.45;
+}
+.catalogue .dismiss {
+  position: absolute;
+  right: 0.8em;
+  top: 0.65em;
+  font-size: 1.4em;
+}
+.catalogue button:hover:not(:disabled) {
+  background-color: #2e464c;
+}
+.catalogue .tiles button:is(:focus-visible, :hover) {
+  outline: 2px solid #ffdc93;
+  outline-offset: 2px;
+}
+@media (min-aspect-ratio: 19 / 10) {
+  .catalogue .muster {
+    top: 29%;
+  }
+  .catalogue {
+    font-size: clamp(13px, 2vh, 22px);
+  }
+}
