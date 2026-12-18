@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="860" viewBox="0 0 1240 860" font-family="Segoe UI, sans-serif" fill="#f5ebd3">
+<title>Empire command tray studies — illustrative future states</title>
+<rect width="1240" height="860" fill="#101c23"/>
+<text x="36" y="49" font-size="31" font-family="Georgia">Hold the Crossing   /   Command studies</text>
+<text x="1204" y="46" text-anchor="end" font-size="17" fill="#e9c585">DESIGN PREVIEW   ·   SAMPLE DATA</text>
+<g transform="translate(36 78)"><rect width="1168" height="235" rx="6" fill="#192b34" stroke="#997e55"/>
+<text x="20" y="36" font-family="Georgia" font-size="23">3rd Regulars</text><text x="20" y="62" font-size="16" fill="#b5cbd0">Hold  /  Line  /  96 of 120</text>
+<text x="428" y="46" font-size="20" text-anchor="middle" fill="#b6c5ca">Orders</text>
+<text x="588" y="46" font-size="20" text-anchor="middle" fill="#ffe2a1">Formations</text><path d="M526 58h124" stroke="#eac17b" stroke-width="3"/>
+<text x="748" y="46" font-size="20" text-anchor="middle" fill="#b6c5ca">Stances</text>
+<text x="908" y="46" font-size="20" text-anchor="middle" fill="#b6c5ca">Actions</text>
+<text x="1068" y="46" font-size="20" text-anchor="middle" fill="#b6c5ca">Magic</text>
+<g transform="translate(20 79)"><rect width="216" height="102" rx="5" fill="#204749" stroke="#78cfbf" stroke-width="1" />
+<g transform="translate(108 44) scale(1)" role="img" aria-label="Line"><title>Line</title>
+<path d="M-7 -30L0 -36L7 -30" stroke="#edd49b" stroke-width="3" fill="none"/>
+<path d="M-55 -5h0.1M-45 -5h0.1M-35 -5h0.1M-25 -5h0.1M-15 -5h0.1M-5 -5h0.1M5 -5h0.1M15 -5h0.1M25 -5h0.1M35 -5h0.1M45 -5h0.1M55 -5h0.1M-55 5h0.1M-45 5h0.1M-35 5h0.1M-25 5h0.1M-15 5h0.1M-5 5h0.1M5 5h0.1M15 5h0.1M25 5h0.1M35 5h0.1M45 5h0.1M55 5h0.1" stroke="#95f0d9" stroke-linecap="round" stroke-width="6"/></g>
+<path d="M14 19l6 6 12-13" stroke="#92e4cd" stroke-width="3" fill="none"/><text x="108" y="92" text-anchor="middle" font-size="16" fill="#f6ead2">Active</text></g>
+<g transform="translate(248 79)"><rect width="216" height="102" rx="5" fill="#12212a" stroke="#ffce7c" stroke-width="3" />
+<g transform="translate(108 44) scale(1)" role="img" aria-label="Column"><title>Column</title>
+<path d="M-7 -30L0 -36L7 -30" stroke="#edd49b" stroke-width="3" fill="none"/>
+<path d="M-15 -20h0.1M-5 -20h0.1M5 -20h0.1M15 -20h0.1M-15 -12h0.1M-5 -12h0.1M5 -12h0.1M15 -12h0.1M-15 -4h0.1M-5 -4h0.1M5 -4h0.1M15 -4h0.1M-15 4h0.1M-5 4h0.1M5 4h0.1M15 4h0.1M-15 12h0.1M-5 12h0.1M5 12h0.1M15 12h0.1M-15 20h0.1M-5 20h0.1M5 20h0.1M15 20h0.1" stroke="#f6ead2" stroke-linecap="round" stroke-width="6"/></g>
+<text x="108" y="92" text-anchor="middle" font-size="16" fill="#f6ead2">Reform · 12 s</text></g>
+<g transform="translate(476 79)"><rect width="216" height="102" rx="5" fill="#12212a" stroke="#bb995d" stroke-width="1" />
+<g transform="translate(108 44) scale(1)" role="img" aria-label="Loose order"><title>Loose order</title>
+<path d="M-7 -30L0 -36L7 -30" stroke="#edd49b" stroke-width="3" fill="none"/>
+<path d="M-62.5 -19.5h0.1M-39.5 -19.5h0.1M-16.5 -19.5h0.1M6.5 -19.5h0.1M29.5 -19.5h0.1M52.5 -19.5h0.1M-52.5 -6.5h0.1M-29.5 -6.5h0.1M-6.5 -6.5h0.1M16.5 -6.5h0.1M39.5 -6.5h0.1M62.5 -6.5h0.1M-62.5 6.5h0.1M-39.5 6.5h0.1M-16.5 6.5h0.1M6.5 6.5h0.1M29.5 6.5h0.1M52.5 6.5h0.1M-52.5 19.5h0.1M-29.5 19.5h0.1M-6.5 19.5h0.1M16.5 19.5h0.1M39.5 19.5h0.1M62.5 19.5h0.1" stroke="#f6ead2" stroke-linecap="round" stroke-width="6"/></g>
+<text x="108" y="92" text-anchor="middle" font-size="16" fill="#f6ead2">Needs more room</text></g>
+<g transform="translate(704 79)"><rect width="216" height="102" rx="5" fill="#12212a" stroke="#81939c" stroke-width="1" stroke-dasharray="5 5"/>
+<g transform="translate(108 44) scale(1)" role="img" aria-label="Shield wall"><title>Shield wall</title>
+<path d="M-7 -30L0 -36L7 -30" stroke="#edd49b" stroke-width="3" fill="none"/>
+<path d="M-49.5 2h0.1M-40.5 2h0.1M-31.5 2h0.1M-22.5 2h0.1M-13.5 2h0.1M-4.5 2h0.1M4.5 2h0.1M13.5 2h0.1M22.5 2h0.1M31.5 2h0.1M40.5 2h0.1M49.5 2h0.1M-49.5 11h0.1M-40.5 11h0.1M-31.5 11h0.1M-22.5 11h0.1M-13.5 11h0.1M-4.5 11h0.1M4.5 11h0.1M13.5 11h0.1M22.5 11h0.1M31.5 11h0.1M40.5 11h0.1M49.5 11h0.1" stroke="#acbbc0" stroke-linecap="round" stroke-width="6"/><path d="M-54 -9h108" stroke="#acbbc0" stroke-width="8" stroke-dasharray="8 1"/></g>
+<text x="108" y="92" text-anchor="middle" font-size="16" fill="#bbcaca">Concept only</text></g>
+<g transform="translate(932 79)"><rect width="216" height="102" rx="5" fill="#12212a" stroke="#81939c" stroke-width="1" stroke-dasharray="5 5"/>
+<g transform="translate(108 44) scale(1)" role="img" aria-label="Square"><title>Square</title>
+<path d="M-7 -30L0 -36L7 -30" stroke="#edd49b" stroke-width="3" fill="none"/>
+<path d="M-21 -21h0.1M-14 -21h0.1M-7 -21h0.1M0 -21h0.1M7 -21h0.1M14 -21h0.1M21 -21h0.1M21 -14h0.1M21 -7h0.1M21 0h0.1M21 7h0.1M21 14h0.1M21 21h0.1M14 21h0.1M7 21h0.1M0 21h0.1M-7 21h0.1M-14 21h0.1M-21 21h0.1M-21 14h0.1M-21 7h0.1M-21 0h0.1M-21 -7h0.1M-21 -14h0.1" stroke="#acbbc0" stroke-linecap="round" stroke-width="6"/></g>
+<text x="108" y="92" text-anchor="middle" font-size="16" fill="#bbcaca">Concept only</text></g>
+<text x="20" y="209" font-size="19" fill="#e2d2b5">Column    ·    4 files × 24 ranks    ·    Facing north    ·    Preview route across the bridge</text></g>
+<g transform="translate(36 336)"><rect width="1168" height="235" rx="6" fill="#192b34" stroke="#997e55"/>
+<text x="20" y="36" font-family="Georgia" font-size="23">2nd Heavies</text><text x="20" y="62" font-size="16" fill="#b5cbd0">Hold  /  Line  /  Digging in</text>
+<text x="428" y="46" font-size="20" text-anchor="middle" fill="#b6c5ca">Orders</text>
+<text x="588" y="46" font-size="20" text-anchor="middle" fill="#b6c5ca">Formations</text>
+<text x="748" y="46" font-size="20" text-anchor="middle" fill="#b6c5ca">Stances</text>
+<text x="908" y="46" font-size="20" text-anchor="middle" fill="#ffe2a1">Actions</text><path d="M846 58h124" stroke="#eac17b" stroke-width="3"/>
+<text x="1068" y="46" font-size="20" text-anchor="middle" fill="#b6c5ca">Magic</text>
+<g transform="translate(20 83)"><rect width="216" height="86" rx="4" fill="#204749" stroke="#78cfbf" /><text x="15" y="33" font-size="21">Dig in</text><text x="15" y="64" font-size="17" fill="#92e4cd">Working · 60%</text></g>
+<g transform="translate(248 83)"><rect width="216" height="86" rx="4" fill="#12212a" stroke="#81939c" stroke-dasharray="5 5"/><text x="15" y="33" font-size="21">Deploy stakes</text><text x="15" y="64" font-size="17" fill="#b6c5ca">Concept only</text></g>
+<g transform="translate(476 83)"><rect width="216" height="86" rx="4" fill="#12212a" stroke="#81939c" stroke-dasharray="5 5"/><text x="15" y="33" font-size="21">Dig trench</text><text x="15" y="64" font-size="17" fill="#b6c5ca">Concept only</text></g>
+<g transform="translate(704 83)"><rect width="216" height="86" rx="4" fill="#12212a" stroke="#81939c" stroke-dasharray="5 5"/><text x="15" y="33" font-size="21">Build barricade</text><text x="15" y="64" font-size="17" fill="#b6c5ca">Concept only</text></g>
+<g transform="translate(932 83)"><rect width="216" height="86" rx="4" fill="#12212a" stroke="#81939c" stroke-dasharray="5 5"/><text x="15" y="33" font-size="21">Prepare ambush</text><text x="15" y="64" font-size="17" fill="#b6c5ca">Concept only</text></g>
+<text x="20" y="209" font-size="19" fill="#e2d2b5">Dig in    ·    Moving now cancels work    ·    Frontal missile protection starts on completion</text></g>
+<g transform="translate(36 594)"><rect width="1168" height="235" rx="6" fill="#192b34" stroke="#997e55"/>
+<text x="20" y="36" font-family="Georgia" font-size="23">River Guard</text><text x="20" y="62" font-size="16" fill="#b5cbd0">Mage attached  /  Ward sustained</text>
+<text x="428" y="46" font-size="20" text-anchor="middle" fill="#b6c5ca">Orders</text>
+<text x="588" y="46" font-size="20" text-anchor="middle" fill="#b6c5ca">Formations</text>
+<text x="748" y="46" font-size="20" text-anchor="middle" fill="#b6c5ca">Stances</text>
+<text x="908" y="46" font-size="20" text-anchor="middle" fill="#b6c5ca">Actions</text>
+<text x="1068" y="46" font-size="20" text-anchor="middle" fill="#ffe2a1">Magic</text><path d="M1006 58h124" stroke="#eac17b" stroke-width="3"/>
+<g transform="translate(20 83)"><rect width="216" height="86" rx="4" fill="#204749" stroke="#78cfbf" /><text x="15" y="33" font-size="21">Ward</text><text x="15" y="64" font-size="17" fill="#92e4cd">Active</text></g>
+<g transform="translate(248 83)"><rect width="216" height="86" rx="4" fill="#12212a" stroke="#bb995d" /><text x="15" y="33" font-size="21">Counter</text><text x="15" y="64" font-size="17" fill="#ffd494">Drops ward</text></g>
+<g transform="translate(476 83)"><rect width="216" height="86" rx="4" fill="#12212a" stroke="#81939c" stroke-dasharray="5 5"/><text x="15" y="33" font-size="21">Reveal</text><text x="15" y="64" font-size="17" fill="#b6c5ca">Concept only</text></g>
+<g transform="translate(704 83)"><rect width="216" height="86" rx="4" fill="#12212a" stroke="#81939c" stroke-dasharray="5 5"/><text x="15" y="33" font-size="21">Raise mist</text><text x="15" y="64" font-size="17" fill="#b6c5ca">Concept only</text></g>
+<g transform="translate(932 83)"><rect width="216" height="86" rx="4" fill="#12212a" stroke="#81939c" stroke-dasharray="5 5"/><text x="15" y="33" font-size="21">Wind barrier</text><text x="15" y="64" font-size="17" fill="#b6c5ca">Concept only</text></g>
+<text x="20" y="209" font-size="19" fill="#e2d2b5">Counter    ·    Target the hostile cast    ·    Confirm to remove protection from the 3rd Regulars</text></g>
+</svg>
