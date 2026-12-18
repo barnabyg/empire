@@ -89,8 +89,8 @@
 .battle .standard {
   position: absolute;
   left: 40%;
-  top: -65%;
-  width: 26%;
+  bottom: 78%;
+  width: 3.7vw;
   filter: drop-shadow(0 2px 3px #161309cc);
 }
 .battle .company span,
@@ -141,34 +141,37 @@
   border-bottom: 1em solid #ffebae;
   border-top: 0;
 }
-.battle .commands:not([hidden]) {
-  display: flex;
-  align-items: center;
-  gap: 2vw;
-  bottom: 1rem;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 1em 1.4em;
-  white-space: nowrap;
-  z-index: 3;
+
+.battle .company[data-layout="Column"],
+.battle .ghost[data-layout="Column"] {
+  width: 5.9vw;
+  height: 10.15vw;
 }
-.battle .commands h2 {
-  font-size: 1.35em;
+.battle .company[data-layout="Loose order"],
+.battle .ghost[data-layout="Loose order"] {
+  width: 18vw;
+  height: 7.2vw;
 }
-.battle .orders {
-  display: flex;
-  gap: 0.6em;
+.battle .company.inspecting::before {
+  border: 2px dashed #ffe095;
+  background: #ffd77744;
 }
-.battle .commands button,
-.battle .clock button {
+.battle .dragon svg {
+  height: 100%;
+  filter: drop-shadow(1px 3px 3px #000);
+}
+.battle .dragon {
+  width: 9vw;
+}
+.battle .clock button,
+.battle .commands button {
   background: linear-gradient(#263b46, #0c1a21);
   border: 1px solid #c09c64;
   border-radius: 4px;
-  padding: 0.65em 1.1em;
+  padding: 0.55em 0.9em;
 }
 .battle #toggle,
-.battle #confirm,
-.battle #move {
+.battle #confirm {
   background: linear-gradient(#ebd092, #caa25c);
   color: #201507;
   font-weight: bold;
@@ -177,23 +180,18 @@
   filter: brightness(1.16);
 }
 .battle .guide {
+  bottom: 5.6em;
   left: 50%;
-  bottom: 1.1rem;
-  padding: 0.62em 1.2em;
+  padding: 0.48em 0.85em;
   transform: translateX(-50%);
   white-space: nowrap;
   pointer-events: none;
-}
-.battle .commands:not([hidden]) + .guide {
-  bottom: calc(6.7em + 1.4rem);
+  z-index: 4;
 }
 .battle .reset {
   bottom: 1rem;
   right: 1rem;
   padding: 0.62em 1.2em;
-}
-.battle .commands:not([hidden]) ~ .reset {
-  z-index: 4;
 }
 .battle:has(#cancel:not([hidden])) .ground {
   cursor: crosshair;

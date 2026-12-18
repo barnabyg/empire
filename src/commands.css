@@ -1,0 +1,131 @@
+.battle .commands:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  bottom: 1em;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.55em 0.8em;
+  white-space: nowrap;
+  z-index: 3;
+  font-size: clamp(14px, 1.1vw, 21px);
+}
+.commands h2 {
+  font-size: 1.12em;
+}
+.battle .commands h2 {
+  margin: 0 0 0.18em;
+}
+.commands #status {
+  font:
+    0.82em Arial,
+    sans-serif;
+  color: #dfd4bd;
+}
+.commands .categories,
+.commands footer,
+.commands .pages,
+.commands #work:where(:not([hidden])) {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.commands #work {
+  font-size: 0.85em;
+}
+.commands progress {
+  display: block;
+  width: 7em;
+  height: 0.6em;
+  accent-color: #97ead5;
+}
+.battle .commands .categories button {
+  padding: 0.56em 0.78em;
+}
+.commands .categories button::after {
+  content: " ▴";
+  color: #efc87d;
+}
+.battle .commands button[aria-expanded="true"] {
+  border-color: #ffde99;
+  color: #ffe1a0;
+  background: #36423f;
+}
+.commands #flyout {
+  bottom: calc(100% + 0.45em);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.65em;
+  width: 37em;
+  white-space: normal;
+}
+.commands .tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.42em;
+}
+.battle .commands .tiles button {
+  font-size: 0.91em;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.28em 0.2em 0.38em;
+  height: 5.9em;
+  background: #0a1821;
+}
+.battle .tiles b {
+  font-weight: normal;
+  margin: auto;
+  line-height: 1.07;
+}
+.commands .tiles svg {
+  height: 4em;
+  width: 100%;
+  display: block;
+}
+.battle .tiles small {
+  font-size: 0.77em;
+  letter-spacing: 0.03em;
+}
+.battle .tiles .active {
+  background: #1a3f41;
+  color: #a2f2dc;
+  border-color: #91dbc9;
+}
+.battle .active small {
+  color: #a2f2dc;
+}
+.battle .tiles .concept {
+  border-style: dashed;
+  border-color: #abbec3;
+  color: #ced9da;
+}
+.battle .concept small {
+  color: #ced9da;
+}
+.battle .blocked small {
+  color: #ffb794;
+}
+.commands .tiles [aria-disabled="true"] {
+  cursor: help;
+}
+.commands footer {
+  justify-content: space-between;
+  margin-top: 0.48em;
+  font-size: 0.88em;
+}
+.commands .pages {
+  white-space: nowrap;
+}
+.battle .commands .pages button {
+  font-size: 1.22em;
+  padding: 0 0.48em;
+}
+.commands .pages button:disabled {
+  opacity: 0.45;
+}
+.battle .tiles button:is(:focus-visible, :hover) {
+  outline: 2px solid #ffdc93;
+  outline-offset: 1px;
+}

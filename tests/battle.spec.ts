@@ -11,6 +11,7 @@ test("preview and cancel, queue while paused, switch and march", async ({ page }
   const initial = await reserve.boundingBox();
   const { width, height } = page.viewportSize() as { width: number; height: number };
   const aim = () => page.mouse.click(width * 0.8, height * 0.63);
+  await btn("Orders").click();
   await btn("Move").click();
   await aim();
   await btn("Rotate").click();
@@ -24,6 +25,7 @@ test("preview and cancel, queue while paused, switch and march", async ({ page }
   expect(labelBottom).toBeLessThan(guideTop);
   await page.keyboard.press("Escape");
   await expect(panel).toContainText("Holding");
+  await btn("Orders").click();
   await btn("Move").click();
   await aim();
   await btn("Confirm move").click();

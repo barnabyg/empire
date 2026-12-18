@@ -1,9 +1,11 @@
+import { type Layout, layouts, type Unit } from "./catalogue";
+import { dragon, mountCommands } from "./commands";
 import "./battle.css";
 import { standard, troops } from "./ranks";
 
 type Point = { x: number; y: number };
 type Pose = Point & { angle: number };
-type Company = Pose & { name: string; button: HTMLButtonElement; order?: Pose };
+type Company = Pose & Unit & { button: HTMLButtonElement; key: number };
 const bearings = [
   "North",
   "North-east",
@@ -31,14 +33,12 @@ export function mountBattle(scene: HTMLElement) {
  <svg class="paths" aria-hidden="true"></svg>
  <div class="ghost" hidden><span class="bearing"></span></div>
  <section class="commands plate" aria-label="Selected company" hidden>
- <div><small>SELECTED COMPANY</small><h2></h2><div id="status"></div></div>
- <div class="orders">
- <button id="move" type="button">Move</button>
- <button id="hold" type="button">Hold</button>
+ <div class="summary"><h2></h2><div id="status"></div></div>
+ <div id="work" hidden><label>Dig in <span></span><progress max="30"></progress></label><button type="button">Cancel work</button></div>
+ <div id="menus"></div>
  <button id="rotate" type="button">Rotate ↻</button>
  <button id="confirm" type="button">Confirm move</button>
  <button id="cancel" type="button">Cancel</button>
- </div>
  <button type="button" aria-label="Deselect company" id="close">×</button></section>
  <div class="guide plate" role="status"></div>
  <button class="reset plate" type="button">↺ &nbsp; Restart</button>`;
@@ -54,15 +54,33 @@ export function mountBattle(scene: HTMLElement) {
     ghost = get(".ghost"),
     ground = get(".ground");
   const paths = scene.querySelector("svg.paths") as SVGSVGElement;
-  const companies: Company[] = ["1st Regulars", "2nd Regulars", "Reserve"].map((name, i) => {
+  const companies: Company[] = [];
+  function add(name: string, role: Unit["role"], x: number, y: number) {
     const button = document.createElement("button");
     button.className = "company";
     button.type = "button";
-    button.innerHTML = `${troops(i + 1)}${standard}<span>${name}</span>`;
-    button.onclick = () => select(companies[i]);
+    button.setAttribute("aria-label", name);
+    const unit: Company = {
+      button,
+      name,
+      role,
+      x,
+      y,
+      angle: 0,
+      layout: layouts[0],
+      key: companies.length + 1,
+    };
+    const attachment = role === "Mage" || role === "Sappers" ? ` · ${role}` : "";
+    button.innerHTML = `${role === "Dragon" ? dragon : troops(unit.key) + standard}<span>${name}${attachment}</span>`;
+    button.classList.toggle("dragon", role === "Dragon");
+    button.onclick = () => select(unit === selected ? undefined : unit);
+    companies.push(unit);
     scene.append(button);
-    return { name, button, x: [31, 66, 48][i], y: [53, 54, 66][i], angle: 0 };
-  });
+  }
+  add("1st Regulars", "Sappers", 25, 50);
+  add("2nd Regulars", "Mage", 66, 50);
+  add("Reserve", "Regulars", 46, 56);
+  add("Ashwing", "Dragon", 85, 18);
   let selected: Company | undefined;
   let targeting = false;
   let preview: Pose | undefined;
@@ -70,18 +88,48 @@ export function mountBattle(scene: HTMLElement) {
   let paused = true;
   let seconds = 300;
   let last = performance.now();
-  const message = () =>
-    !selected
-      ? "Select a company by its banner or ranks"
-      : preview
-        ? `Preview · Facing ${heading(preview.angle)} · Confirm or press Esc to cancel`
-        : targeting
-          ? "Click open ground on the near bank. Drag to set facing."
-          : selected.order
-            ? paused
-              ? "Order queued · Resume to march"
-              : "Moving · Pause with Space"
-            : "Choose Move or right-drag on the field";
+  function paint(layout?: Layout) {
+    if (!selected || selected.role === "Dragon") return;
+    const unit = selected;
+    const shape = layout ?? unit.layout;
+    unit.button.classList.toggle("inspecting", !!layout);
+    if (unit.button.dataset.layout === shape.name) return;
+    unit.button.dataset.layout = shape.name;
+    const ranks = unit.button.querySelector(".ranks");
+    if (ranks) ranks.outerHTML = troops(unit.key, false, shape.name);
+  }
+  const commands = mountCommands(get("#menus"), {
+    preview: paint,
+    choose(entry) {
+      if (!selected) return;
+      if (entry.layout) {
+        selected.layout = entry.layout;
+        paint();
+      } else if (entry.name === "Dig in") selected.started = seconds;
+      else if (entry.name === "Move") targeting = true;
+      else if (entry.name === "Hold") selected.order = undefined;
+      update();
+    },
+  });
+  const work = get("#work");
+  function progress() {
+    const start = selected?.started;
+    work.hidden = start === undefined;
+    if (start === undefined) return;
+    const elapsed = Math.min(30, start - seconds);
+    get<HTMLProgressElement>("progress").value = elapsed;
+    get("#work span").textContent =
+      elapsed === 30
+        ? "Fortified"
+        : paused && elapsed === 0
+          ? "queued"
+          : `${Math.floor(elapsed / 0.3)}%`;
+  }
+  get("#work button").onclick = () => {
+    if (selected) selected.started = undefined;
+    commands.close();
+    update();
+  };
   function draw() {
     let lines = "";
     for (const unit of companies) {
@@ -97,6 +145,7 @@ export function mountBattle(scene: HTMLElement) {
     ghost.hidden = !preview;
     if (preview) {
       position(ghost, preview);
+      ghost.dataset.layout = selected?.layout.name;
       ghost.style.transform = `translate(-50%,-50%) rotate(${preview.angle}deg)`;
     }
   }
@@ -106,18 +155,32 @@ export function mountBattle(scene: HTMLElement) {
     controls.hidden = !selected;
     if (selected) {
       get("h2").textContent = selected.name;
-      get("#status").textContent = selected.order
+      const state = selected.order
         ? `${paused ? "Queued" : "Marching"} · Face ${heading(selected.order.angle)}`
         : `Holding · Facing ${heading(selected.angle)}`;
+      const extra =
+        selected.role === "Sappers" ? " · 2 charges" : selected.role === "Mage" ? " · Ward" : "";
+      get("#status").textContent =
+        selected.role === "Dragon"
+          ? "Circling · Airborne"
+          : `${state} · ${selected.layout.name}${extra}`;
     }
-    for (const id of ["move", "hold"]) get(`#${id}`).hidden = targeting;
+    progress();
+    get("#menus").hidden = targeting;
     for (const id of ["rotate", "confirm"]) get(`#${id}`).hidden = !preview;
     get("#cancel").hidden = !targeting;
-    hint.textContent = seconds ? message() : "Time expired · Restart the preview";
+    hint.hidden = !targeting && seconds > 0;
+    hint.textContent = !seconds
+      ? "Time expired · Restart the preview"
+      : preview
+        ? `Preview · Facing ${heading(preview.angle)} · Confirm or press Esc to cancel`
+        : "Click open ground on the near bank. Drag to set facing.";
     draw();
   }
   function select(unit?: Company) {
+    commands.bind(unit);
     selected = unit;
+    if (unit) paint();
     targeting = false;
     preview = undefined;
     drag = undefined;
@@ -138,14 +201,6 @@ export function mountBattle(scene: HTMLElement) {
     select(targeting ? selected : undefined);
   }
   toggle.onclick = pause;
-  get("#move").onclick = () => {
-    targeting = true;
-    update();
-  };
-  get("#hold").onclick = () => {
-    if (selected) selected.order = undefined;
-    select(selected);
-  };
   get("#rotate").onclick = () => {
     if (preview) preview.angle = (preview.angle + 45) % 360;
     update();
@@ -155,7 +210,7 @@ export function mountBattle(scene: HTMLElement) {
   get("#close").onclick = () => select();
   get(".reset").onclick = () => location.reload();
   window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") cancel();
+    if (e.key === "Escape" && !commands.dismissMenu()) cancel();
     if (e.code === "Space" && !e.repeat) {
       e.preventDefault();
       pause();
@@ -168,9 +223,19 @@ export function mountBattle(scene: HTMLElement) {
       select();
       return;
     }
+    commands.close();
+    if (selected.role === "Dragon" || selected.started !== undefined) {
+      hint.hidden = false;
+      hint.textContent =
+        selected.role === "Dragon"
+          ? "Flight is unavailable in this preview"
+          : "Cancel work before moving";
+      return;
+    }
     const x = (e.clientX / innerWidth) * 100,
       y = (e.clientY / innerHeight) * 100;
     if (x < 9 || x > 91 || y < 43 || y > 67) {
+      hint.hidden = false;
       hint.textContent = "Outside the field · Choose grass on the near bank";
       return;
     }
@@ -221,6 +286,7 @@ export function mountBattle(scene: HTMLElement) {
         if (fraction === 1) {
           unit.angle = unit.order.angle;
           unit.order = undefined;
+          if (unit === selected) commands.refresh();
           refresh = true;
         }
       }
