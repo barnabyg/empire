@@ -4,10 +4,10 @@ This desktop browser prototype tests command placement and campaign decisions fo
 
 ## Playtest
 
-From the repository root with Node.js 24, npm, internet access for installation and PowerShell 7, run
+On Windows with Node.js 24 and npm installed, double-click `run.bat` or run it from the repository root in PowerShell 7. The first launch installs dependencies and needs internet access.
 
 ```powershell
-npm.cmd ci && npm.cmd start
+.\run.bat
 ```
 
 Vite opens the local preview in your browser. Press Ctrl+C in the terminal to stop it. Use a 1280 × 720 or 1920 × 1080 viewport at 100% zoom.
