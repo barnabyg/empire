@@ -6,5 +6,8 @@ test("switch between previews", async ({ page }) => {
     const link = page.getByRole("link", { name });
     await link.click();
     await expect(link).toHaveAttribute("aria-current", "page");
+    await expect(
+      page.getByRole("heading", { name: name === "Campaign" ? "Greyhaven" : "Hold the Crossing" }),
+    ).toBeVisible();
   }
 });
