@@ -1,0 +1,20 @@
+{
+  "name": "empire-preview",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --strictPort",
+    "start": "vite --host 127.0.0.1 --open",
+    "test": "playwright test",
+    "verify": "biome format . && biome check --error-on-warnings . && tsc --noEmit && playwright test && npm audit && secretlint \"**/*.{ts,html,css,json,md,yml}\" && vite build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.10.1",
+    "secretlint": "14.1.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.4"
+  }
+}
